@@ -1,0 +1,123 @@
+.transactions-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+}
+
+.transactions-list {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.transactions-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 2px solid var(--border-color);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.transaction-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color);
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.transaction-row:hover {
+  background: var(--light-bg);
+}
+
+.trans-col-description {
+  flex: 1;
+}
+
+.trans-merchant {
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.trans-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.trans-col-category {
+  flex: 1;
+}
+
+.category-badge {
+  display: inline-block;
+  background: var(--primary-color);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trans-col-date {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.trans-col-amount {
+  flex: 1;
+  text-align: right;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.trans-col-amount.positive {
+  color: var(--secondary-color);
+}
+
+.trans-col-amount.negative {
+  color: var(--danger-color);
+}
+
+@media (max-width: 768px) {
+  .transactions-header,
+  .transaction-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .trans-col-description,
+  .trans-col-category,
+  .trans-col-date,
+  .trans-col-amount {
+    flex: auto;
+  }
+
+  .trans-col-date {
+    text-align: left;
+  }
+
+  .trans-col-amount {
+    text-align: left;
+  }
+
+  .transactions-header {
+    display: none;
+  }
+
+  .transaction-row::before {
+    content: attr(data-label);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+}
